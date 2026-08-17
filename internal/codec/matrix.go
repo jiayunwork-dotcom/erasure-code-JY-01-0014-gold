@@ -150,7 +150,7 @@ func buildEncodingMatrix(dataShards, parityShards int) (matrix, error) {
 		return nil, err
 	}
 	bottom := subMatrix(vm, dataShards, 0, parityShards, dataShards)
-	m, err := multiply(invTop, bottom)
+	m, err := multiply(bottom, invTop)
 	if err != nil {
 		return nil, err
 	}
